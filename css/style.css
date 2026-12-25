@@ -10,7 +10,7 @@ a { color: #1c4fb5; } button { font: inherit; color: inherit; cursor: pointer; t
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .off { position: fixed; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; }
 main { max-width: 860px; margin: 0 auto; padding: 24px 20px 0; }
 .bar { background: var(--navy); display: flex; justify-content: space-between; align-items: center; padding: 4px 20px; }
-.bar a { color: #fff; text-decoration: none; min-height: 44px; display: flex; align-items: center; } .bar-t { font: 700 16px var(--min); } .bar .bar-l { border: 1.5px solid #fff; border-radius: 6px; padding: 0 14px; min-height: 38px; font-size: 15px; font-weight: 700; }
+.bar a { color: #fff; text-decoration: none; min-height: 44px; display: flex; align-items: center; } .bar-t { font: 700 16px var(--min); } .bar .bar-l { border: 1.5px solid #fff; border-radius: 6px; padding: 0 14px; min-height: 40px; font-size: 15px; font-weight: 700; }
 .fine { font-size: 14px; line-height: 1.7; color: var(--sub); } .lead { color: var(--sub); } .center { text-align: center; padding: 10px 0 30px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; min-height: 52px; padding: 8px 18px; border: 2px solid var(--navy); border-radius: 8px; background: #fff; color: var(--navy); font-weight: 700; font-size: 17px; line-height: 1.4; text-decoration: none; }
 .btn.main { background: var(--navy); color: #fff; } .btn.small { min-height: 46px; font-size: 15px; padding: 6px 12px; }
@@ -33,7 +33,7 @@ main { max-width: 860px; margin: 0 auto; padding: 24px 20px 0; }
 .chap li a { display: flex; gap: 14px; align-items: center; min-height: 60px; padding: 10px 6px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); line-height: 1.5; }
 .chap li i { font: 700 22px/1 var(--min); color: var(--navy); width: 28px; text-align: right; flex: none; } .chap li b { flex: 1; } .chap li em { font-size: 13px; font-weight: 700; color: #fff; background: var(--navy); border-radius: 4px; padding: 2px 8px; flex: none; }
 .chap li .next { background: var(--tint); } .sum-link { display: inline-flex; align-items: center; min-height: 46px; font-size: 15px; }
-.after { margin: 40px 0 10px; background: var(--tint); padding: 20px; border-radius: 6px; } .after h2 { font-size: 20px; } .after li { padding: 6px 0; font-size: 16px; line-height: 1.7; }
+.after { margin: 40px 0 10px; background: var(--tint); padding: 20px; border-radius: 6px; } .after h2 { font-size: 20px; } .after a { display: inline-block; padding: 8px 0; } .after li { padding: 0; font-size: 16px; line-height: 1.7; }
 
 /* コツのページ */
 .l-head { display: flex; gap: 18px; align-items: center; } .big { font: 700 88px/.9 var(--min); color: var(--navy); letter-spacing: -.05em; flex: none; padding-right: 4px; }
@@ -61,7 +61,7 @@ main { max-width: 860px; margin: 0 auto; padding: 24px 20px 0; }
 .two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 10px; margin-top: 12px; }
 .card { background: var(--tint); border-left: 10px solid var(--navy); padding: 18px 18px; } .card-k { font: 700 22px/1.65 var(--min); color: var(--navy); } .sumup .card { padding: 28px 20px; } .sumup .card-k { font-size: 26px; }
 .points { margin-top: 22px; } .points li { display: grid; grid-template-columns: 7em 1fr; gap: 12px; border-bottom: 1px solid var(--line); padding: 10px 2px; line-height: 1.6; font-size: 16px; } .points b { color: var(--navy); }
-.cards { display: grid; gap: 16px; margin-top: 26px; } .cards a { font-size: 15px; display: inline-block; padding: 4px 0; } .note { margin: 22px 0; }
+.cards { display: grid; gap: 16px; margin-top: 26px; } .cards a { font-size: 15px; display: inline-block; padding: 9px 0; } .note { margin: 22px 0; }
 .foot { position: sticky; bottom: 0; display: flex; gap: 10px; padding: 16px 0 calc(14px + env(safe-area-inset-bottom)); margin-top: 26px; background: linear-gradient(transparent, #fff 12px); } .foot .btn { flex: 1; } .foot .main { flex: 2; }
 @media (max-width: 699px) { .parts { gap: 18px; } .sample { padding: 10px 14px; } .foot { margin-top: 18px; } }
 @media (min-width: 700px) {

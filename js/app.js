@@ -75,7 +75,7 @@ function home() {
         el('div', { class: 'cover-btn' }, n ? link(read.size ? `続きから（コツ${n.n}）` : 'コツ1から読む', `#k${n.n}-1`, 'white') : link('もう一度読む', '#k1-1', 'white'), link('目次を見る', '#toc', 'line')))),
     el('section', { class: 'about' },
       el('p', {}, '1つ3分くらい。どこから読んでも大丈夫です。ChatGPT、Gemini、Claudeなど、どのAIでも使えます。'),
-      el('p', { class: 'fine' }, '無料、登録なし。読んだ所の印だけを、この端末に残します。使われた回数だけを、個人がわからない形で数えています。'),
+      el('p', { class: 'fine' }, '無料、登録なし。読んだ所の印だけを、この端末に残します。使われた回数や、どのサイトから来たかだけを、個人がわからない形で数えています。'),
       shareBox())
   ];
 }
