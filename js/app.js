@@ -76,7 +76,8 @@ function home() {
     el('section', { class: 'about' },
       el('p', {}, '1つ3分くらい。どこから読んでも大丈夫です。ChatGPT、Gemini、Claudeなど、どのAIでも使えます。'),
       el('p', { class: 'fine' }, '無料、登録なし。読んだ所の印だけを、この端末に残します。使われた回数や、どのサイトから来たかだけを、個人がわからない形で数えています。'),
-      shareBox())
+      shareBox(),
+      el('p', { class: 'to-box' }, el('a', { href: 'https://kimagurenayatsu.github.io/ai-dougubako/' }, 'ほかのAIの道具を見る（AI道具箱）')))
   ];
 }
 function toc() {
