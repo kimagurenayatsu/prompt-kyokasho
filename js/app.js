@@ -90,7 +90,7 @@ function toc() {
       el('ol', {}, c.ids.map(i => { const l = LESSONS[i - 1]; return el('li', {}, el('a', { href: `#k${i}-1`, class: n && n.n === i ? 'next' : '' }, el('i', {}, i), el('b', {}, l.title), read.has(i) ? el('em', {}, '読んだ') : null)); })),
       el('a', { class: 'sum-link', href: '#c' + c.n }, `第${c.n}章のまとめ`))),
     el('section', { class: 'chap' },
-      el('div', { class: 'chap-h' }, el('span', { class: 'chap-n', 'aria-hidden': 'true' }, '付'), el('div', {}, el('h2', {}, '付録'), el('p', {}, '場面で使うプロンプト。そのまま使えます。'))),
+      el('div', { class: 'chap-h' }, el('span', { class: 'chap-n', 'aria-hidden': 'true' }, '付'), el('div', {}, el('h2', {}, '付録'), el('p', {}, '場面で使うプロンプト。コピーして使えます。'))),
       el('ul', {}, SCENES.map(x => el('li', {}, el('a', { href: '#' + x.id }, el('b', {}, x.title)))))),
     el('section', { class: 'after' }, el('h2', {}, '読んだら、使ってみる'),
       el('ul', {}, el('li', {}, el('a', { href: 'https://kimagurenayatsu.github.io/ai-tanomibun/' }, 'AIへの頼み文メーカー'), '：選ぶだけでプロンプトができる'), el('li', {}, el('a', { href: 'https://kimagurenayatsu.github.io/hajimete-ai/' }, 'はじめてのAI'), '：安全な使い方をクイズで学ぶ'))),
@@ -148,7 +148,7 @@ const partsPage = l => el('div', { class: 'parts' },
 const scenePage = x => [
   el('div', { class: 'l-head' }, el('span', { class: 'big', 'aria-hidden': 'true' }, '付'), el('div', {}, el('p', { class: 'where' }, '付録　場面で使うプロンプト'), h1(x.title))),
   el('p', { class: 'scene-lead' }, x.lead),
-  el('div', { class: 'parts' }, sampleBox(x.good, 'そのまま使えるプロンプト'),
+  el('div', { class: 'parts' }, sampleBox(x.good, x.head || 'そのまま使えるプロンプト'),
     el('section', {}, el('h2', {}, '使い方'), el('div', { class: 'fig', html: x.how }))),
   el('div', { class: 'foot' }, link('目次へ', '#toc'), copyBtn(plain(x.good), 'プロンプトをコピー', 'main', x.id, x.title))
 ];
