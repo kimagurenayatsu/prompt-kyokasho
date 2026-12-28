@@ -40,10 +40,11 @@ function parse(s) {
 }
 
 function render() {
-  const h = location.hash.slice(1) || 'home', m = h.match(/^k(\d+)-([123])$/), c = h.match(/^c([1-4])$/);
+  const h = location.hash.slice(1) || 'home', m = h.match(/^k(\d+)-([123])$/), c = h.match(/^c([1-4])$/), sc = SCENES.find(x => x.id === h);
   let page = 'home', body;
   if (m && LESSONS[m[1] - 1]) { page = 'lesson'; body = lesson(LESSONS[m[1] - 1], +m[2]); }
   else if (c) { page = 'sum'; body = chapterSum(CHAPTERS[c[1] - 1]); }
+  else if (sc) { page = 'scene'; body = scenePage(sc); }
   else if (h === 'toc') { page = 'toc'; body = toc(); }
   else body = home();
   document.body.className = 'p-' + page; bar.hidden = page === 'home';
@@ -88,6 +89,9 @@ function toc() {
       el('div', { class: 'chap-h' }, el('span', { class: 'chap-n', 'aria-hidden': 'true' }, c.n), el('div', {}, el('h2', {}, el('span', { class: 'sr' }, `第${c.n}章 `), c.name), el('p', {}, c.lead))),
       el('ol', {}, c.ids.map(i => { const l = LESSONS[i - 1]; return el('li', {}, el('a', { href: `#k${i}-1`, class: n && n.n === i ? 'next' : '' }, el('i', {}, i), el('b', {}, l.title), read.has(i) ? el('em', {}, '読んだ') : null)); })),
       el('a', { class: 'sum-link', href: '#c' + c.n }, `第${c.n}章のまとめ`))),
+    el('section', { class: 'chap' },
+      el('div', { class: 'chap-h' }, el('span', { class: 'chap-n', 'aria-hidden': 'true' }, '付'), el('div', {}, el('h2', {}, '付録'), el('p', {}, '場面で使うプロンプト。そのまま使えます。'))),
+      el('ul', {}, SCENES.map(x => el('li', {}, el('a', { href: '#' + x.id }, el('b', {}, x.title)))))),
     el('section', { class: 'after' }, el('h2', {}, '読んだら、使ってみる'),
       el('ul', {}, el('li', {}, el('a', { href: 'https://kimagurenayatsu.github.io/ai-tanomibun/' }, 'AIへの頼み文メーカー'), '：選ぶだけでプロンプトができる'), el('li', {}, el('a', { href: 'https://kimagurenayatsu.github.io/hajimete-ai/' }, 'はじめてのAI'), '：安全な使い方をクイズで学ぶ'))),
     read.size ? el('p', { class: 'center' }, el('button', { class: 'text-btn', type: 'button', on: { click: () => { read.clear(); save(); render(); } } }, '読んだ印を全部消す')) : null
@@ -109,8 +113,18 @@ function lesson(l, p) {
 const readPage = l => el('div', { class: 'read' },
   el('figure', {}, el('div', { class: 'fig', html: l.fig }), el('figcaption', {}, l.cap)),
   el('div', { class: 'txt' }, l.read.map(t => el('p', {}, bold(t)))));
-function partsPage(l) {
-  const parts = parse(l.good), hot = parts.filter(x => x.k);
+const plain = good => parse(good).map(x => x.t).join('');
+function copyBtn(text, label, cls, id, name) {
+  const cp = el('button', { class: 'btn ' + cls, type: 'button', on: { click: async () => {
+    const ok = await copy(text); cp.textContent = ok ? 'コピーしました' : 'コピーできませんでした';
+    if (ok) count('kyokasho-copy-' + id, `プロンプトの教科書：${name}の見本をコピー`);
+    clearTimeout(cp.t); cp.t = setTimeout(() => { cp.textContent = label; }, 2400);
+  } } }, label);
+  return cp;
+}
+// 見本の文と、押すと出る理由。コツと付録の両方で使う
+function sampleBox(good, title, cp) {
+  const parts = parse(good), hot = parts.filter(x => x.k);
   let cur = 0;
   const note = el('div', { class: 'why', role: 'status' });
   const btns = hot.map((x, i) => el('span', { role: 'button', tabindex: 0, class: 'hot', on: { click: () => pick(i, 1), keydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i, 1); } } } }, x.t));
@@ -124,16 +138,20 @@ function partsPage(l) {
   }
   pick(0);
   let k = 0;
-  const cp = el('button', { class: 'btn small', type: 'button', on: { click: async () => {
-    const ok = await copy(parts.map(x => x.t).join('')); cp.textContent = ok ? 'コピーしました' : 'コピーできませんでした';
-    if (ok) count('kyokasho-copy-' + l.n, `プロンプトの教科書：コツ${l.n}の見本をコピー`);
-    clearTimeout(cp.t); cp.t = setTimeout(() => { cp.textContent = '見本をコピー'; }, 2400);
-  } } }, '見本をコピー');
-  return el('div', { class: 'parts' },
-    el('section', { class: 'bad' }, el('h2', {}, el('span', { 'aria-hidden': 'true' }, '✕'), l.n === 10 ? 'もったいない使い方' : 'もったいないプロンプト'), el('p', { class: 'q' }, l.bad), el('p', {}, l.why)),
-    el('section', { class: 'good' }, el('h2', {}, el('span', { 'aria-hidden': 'true' }, '○'), '良いプロンプト'), el('p', { class: 'tip' }, '線の所を押すと、効く理由が出ます。'),
-      el('div', { class: 'sample' }, parts.map(x => x.k ? btns[k++] : x.t)), note, el('div', { class: 'two' }, step, cp)));
+  return el('section', { class: 'good' }, el('h2', {}, el('span', { 'aria-hidden': 'true' }, '○'), title), el('p', { class: 'tip' }, '線の所を押すと、効く理由が出ます。'),
+    el('div', { class: 'sample' }, parts.map(x => x.k ? btns[k++] : x.t)), note, el('div', { class: cp ? 'two' : 'one' }, step, cp));
 }
+const partsPage = l => el('div', { class: 'parts' },
+  el('section', { class: 'bad' }, el('h2', {}, el('span', { 'aria-hidden': 'true' }, '✕'), l.n === 10 ? 'もったいない使い方' : 'もったいないプロンプト'), el('p', { class: 'q' }, l.bad), el('p', {}, l.why)),
+  sampleBox(l.good, '良いプロンプト', copyBtn(plain(l.good), '見本をコピー', 'small', l.n, `コツ${l.n}`)));
+// 付録：場面で使うプロンプト。#kenka のように、動画の概要欄などから直接開ける
+const scenePage = x => [
+  el('div', { class: 'l-head' }, el('span', { class: 'big', 'aria-hidden': 'true' }, '付'), el('div', {}, el('p', { class: 'where' }, '付録　場面で使うプロンプト'), h1(x.title))),
+  el('p', { class: 'scene-lead' }, x.lead),
+  el('div', { class: 'parts' }, sampleBox(x.good, 'そのまま使えるプロンプト'),
+    el('section', {}, el('h2', {}, '使い方'), el('div', { class: 'fig', html: x.how }))),
+  el('div', { class: 'foot' }, link('目次へ', '#toc'), copyBtn(plain(x.good), 'プロンプトをコピー', 'main', x.id, x.title))
+];
 const sumPage = l => el('div', { class: 'sumup' }, el('div', { class: 'card' }, el('p', { class: 'card-k' }, l.key)),
   el('ul', { class: 'points' }, parse(l.good).filter(x => x.k).map(x => el('li', {}, el('b', {}, x.k), el('span', {}, x.t.replace(/\n/g, ' '))))));
 function chapterSum(c) {

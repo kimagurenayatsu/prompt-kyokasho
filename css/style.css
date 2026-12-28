@@ -74,3 +74,7 @@ main { max-width: 860px; margin: 0 auto; padding: 24px 20px 0; }
 .to-box { text-align: center;  }
 .to-box a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; font-weight: 700; }
 .to-box a::before { content: ""; flex: none; width: 30px; height: 27px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cpath d='M13 9V3h14v6' fill='none' stroke='%232b3032' stroke-width='3.5'/%3E%3Crect x='2' y='9' width='36' height='25' rx='3' fill='%231f6a56'/%3E%3Crect x='7' y='15' width='26' height='13' rx='1.5' fill='%2334393c'/%3E%3Cpath d='M10 21.5h9' stroke='%23e8622c' stroke-width='5'/%3E%3Cpath d='M19 21.5h11' stroke='%23c9d0d6' stroke-width='2.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* 付録（場面で使うプロンプト） */
+.scene-lead { margin: 14px 0 20px; } .p-scene .parts .fig { margin-top: 10px; } .p-scene .big { font-size: 64px; } .one { margin-top: 12px; } .one .btn { width: 100%; }
+@media (min-width: 700px) { .p-scene .big { font-size: 100px; } }
